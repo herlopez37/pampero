@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://pampero.vercel.app"),
+  metadataBase: new URL("https://pampero-jet.vercel.app"),
   title: "Pampero — Wordle de futbolistas argentinos",
   description:
     "Adiviná el futbolista argentino del día en 6 intentos. Un nuevo desafío cada 24 horas.",

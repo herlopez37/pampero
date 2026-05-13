@@ -41,7 +41,7 @@ export default function ShareButton({
   function handleShare() {
     const scoreStr = won ? `${guessCount}/${maxGuesses}` : `X/${maxGuesses}`;
     const rows = results.map(emojiRow).join("\n");
-    const text = `Pampero #${dailyNumber} — ${scoreStr}\n${rows}\npampero.vercel.app`;
+    const text = `Pampero #${dailyNumber} — ${scoreStr}\n${rows}\nhttps://pampero-jet.vercel.app`;
 
     navigator.clipboard
       .writeText(text)

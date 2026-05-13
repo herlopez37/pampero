@@ -7,6 +7,7 @@ import { BarChart2, Info, Trophy } from "lucide-react";
 import GuessRow from "@/components/GuessRow";
 import PlayerInput from "@/components/PlayerInput";
 import ShareButton from "@/components/ShareButton";
+import SplashScreen from "@/components/SplashScreen";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -71,8 +72,14 @@ export default function Game() {
   const [showResult, setShowResult] = useState(false);
   const [resultRecorded, setResultRecorded] = useState(true);
   const [hydrated, setHydrated] = useState(false);
+  const [showSplash, setShowSplash] = useState(false);
 
   useEffect(() => {
+    const seen = sessionStorage.getItem("cracks_hl_seen");
+    if (!seen) {
+      setShowSplash(true);
+    }
+
     const targetPlayer = getDailyPlayer(dateStr) as Player;
     const saved = loadDayState(dateStr);
 
@@ -133,6 +140,17 @@ export default function Game() {
       finished: done,
     };
     saveDayState(state);
+  }
+
+  if (showSplash) {
+    return (
+      <SplashScreen
+        onEnter={() => {
+          sessionStorage.setItem("cracks_hl_seen", "1");
+          setShowSplash(false);
+        }}
+      />
+    );
   }
 
   if (!hydrated) {

@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { BarChart2, Info, Trophy, RotateCcw } from "lucide-react";
+import { BarChart2, Info, Trophy, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import GuessRow from "@/components/GuessRow";
 import PlayerInput from "@/components/PlayerInput";
 import ShareButton from "@/components/ShareButton";
@@ -33,6 +33,7 @@ import {
   recordResult,
   type DayState,
 } from "@/lib/stats";
+import { toggleMute, isMuted } from "@/lib/audio";
 import allPlayers from "@/data/players.json";
 
 const MAX_GUESSES = 6;
@@ -75,6 +76,7 @@ export default function Game() {
   const [resultRecorded, setResultRecorded] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const [showSplash, setShowSplash] = useState(false);
+  const [audioMuted, setAudioMuted] = useState(() => isMuted());
 
   useEffect(() => {
     const seen = sessionStorage.getItem("cracks_hl_seen");
@@ -199,6 +201,17 @@ export default function Game() {
             ⚽ Cracks HL
           </h1>
           <div className="flex gap-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              title={audioMuted ? "Activar música" : "Silenciar música"}
+              onClick={() => {
+                const nowMuted = toggleMute();
+                setAudioMuted(nowMuted);
+              }}
+            >
+              {audioMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+            </Button>
             {finished && (
               <Button
                 variant="ghost"

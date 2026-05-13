@@ -1,13 +1,33 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
+import { Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { playAudio, toggleMute, isMuted } from "@/lib/audio";
 
 interface SplashScreenProps {
   onEnter: () => void;
 }
 
 export default function SplashScreen({ onEnter }: SplashScreenProps) {
+  const [muted, setMuted] = useState(false);
+  const [audioStarted, setAudioStarted] = useState(false);
+
+  function handleMuteToggle() {
+    const nowMuted = toggleMute();
+    setMuted(nowMuted);
+  }
+
+  function handleEnter() {
+    // El click del usuario es el gesto requerido por el browser para autoplay
+    if (!audioStarted) {
+      playAudio();
+      setAudioStarted(true);
+    }
+    onEnter();
+  }
+
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center px-6 relative overflow-hidden">
       {/* Fondo decorativo */}
@@ -19,6 +39,17 @@ export default function SplashScreen({ onEnter }: SplashScreenProps) {
         <div className="absolute top-1/2 left-4 text-3xl opacity-5 rotate-45">⚽</div>
         <div className="absolute top-1/3 right-4 text-3xl opacity-5 -rotate-45">⚽</div>
       </div>
+
+      {/* Botón mute top-right */}
+      {audioStarted && (
+        <button
+          onClick={handleMuteToggle}
+          className="absolute top-4 right-4 text-zinc-500 hover:text-zinc-300 transition-colors p-2 z-20"
+          aria-label={muted ? "Activar música" : "Silenciar música"}
+        >
+          {muted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+        </button>
+      )}
 
       <motion.div
         className="flex flex-col items-center text-center gap-6 max-w-sm w-full z-10"
@@ -87,14 +118,17 @@ export default function SplashScreen({ onEnter }: SplashScreenProps) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7 }}
-          className="w-full"
+          className="w-full flex flex-col gap-2"
         >
           <Button
-            onClick={onEnter}
+            onClick={handleEnter}
             className="w-full h-14 text-lg font-bold bg-green-600 hover:bg-green-500 text-white rounded-xl transition-all active:scale-95"
           >
-            ¡A jugar!
+            ¡A jugar! 🎵
           </Button>
+          <p className="text-zinc-600 text-xs text-center">
+            Se activa música de hinchada al entrar
+          </p>
         </motion.div>
 
         {/* Footer */}

@@ -47,10 +47,11 @@ export default function AboutPage() {
 
       <main className="max-w-lg mx-auto px-4 py-8 space-y-8">
         <div>
-          <h2 className="text-white font-bold text-xl mb-3">¿Qué es Pampero?</h2>
+          <h2 className="text-white font-bold text-xl mb-3">¿Qué es Cracks HL?</h2>
           <p className="text-zinc-400 leading-relaxed">
-            Pampero es un juego diario para hinchas del fútbol argentino. Cada
-            día aparece un jugador diferente (mismo para todos). Tenés{" "}
+            Cracks HL es un juego diario para hinchas del fútbol argentino,
+            creado por Hernán López. Cada día aparece un crack diferente
+            (mismo para todos). Tenés{" "}
             <span className="text-white font-semibold">6 intentos</span> para
             adivinarlo.
           </p>

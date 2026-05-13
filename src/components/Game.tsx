@@ -160,7 +160,7 @@ export default function Game() {
       <header className="border-b border-zinc-800 sticky top-0 z-40 bg-background/95 backdrop-blur">
         <div className="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
           <h1 className="text-xl font-bold tracking-tight text-white">
-            ⚽ Pampero
+            ⚽ Cracks HL
           </h1>
           <div className="flex gap-2">
             <Link href="/stats">
@@ -181,7 +181,7 @@ export default function Game() {
         {/* Day info */}
         <div className="text-center">
           <p className="text-zinc-400 text-sm">
-            Pampero #{dailyNumber} ·{" "}
+            Cracks HL #{dailyNumber} ·{" "}
             {finished
               ? won
                 ? "¡Lo adivinaste!"

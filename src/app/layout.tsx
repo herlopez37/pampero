@@ -15,11 +15,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pampero-jet.vercel.app"),
-  title: "Pampero — Wordle de futbolistas argentinos",
+  title: "Cracks HL — Wordle de futbolistas argentinos",
   description:
-    "Adiviná el futbolista argentino del día en 6 intentos. Un nuevo desafío cada 24 horas.",
+    "Adiviná el futbolista argentino del día en 6 intentos. Un nuevo crack cada 24 horas. Por Hernán López.",
   openGraph: {
-    title: "Pampero — Wordle de futbolistas argentinos",
+    title: "Cracks HL — Wordle de futbolistas argentinos",
     description: "Adiviná el futbolista argentino del día en 6 intentos.",
     type: "website",
     images: [
@@ -27,13 +27,13 @@ export const metadata: Metadata = {
         url: "/og-image.svg",
         width: 1200,
         height: 630,
-        alt: "Pampero",
+        alt: "Cracks HL",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pampero",
+    title: "Cracks HL",
     description: "Adiviná el futbolista argentino del día en 6 intentos.",
     images: ["/og-image.svg"],
   },

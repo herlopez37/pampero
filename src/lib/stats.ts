@@ -100,6 +100,11 @@ function getPreviousDate(dateStr: string): string {
   return `${y}-${m}-${day}`;
 }
 
+export function clearDayState(): void {
+  if (typeof window === "undefined") return;
+  localStorage.removeItem(KEY_DAY);
+}
+
 export function winRate(stats: Stats): number {
   if (stats.played === 0) return 0;
   return Math.round((stats.wins / stats.played) * 100);

@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { BarChart2, Info, Trophy } from "lucide-react";
+import { BarChart2, Info, Trophy, RotateCcw } from "lucide-react";
 import GuessRow from "@/components/GuessRow";
 import PlayerInput from "@/components/PlayerInput";
 import ShareButton from "@/components/ShareButton";
@@ -29,6 +29,7 @@ import {
 import {
   loadDayState,
   saveDayState,
+  clearDayState,
   recordResult,
   type DayState,
 } from "@/lib/stats";
@@ -70,15 +71,15 @@ export default function Game() {
   const [finished, setFinished] = useState(false);
   const [won, setWon] = useState(false);
   const [showResult, setShowResult] = useState(false);
-  const [resultRecorded, setResultRecorded] = useState(true);
+  // FIX: arrancaba en true → stats nunca se guardaban
+  const [resultRecorded, setResultRecorded] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const [showSplash, setShowSplash] = useState(false);
 
   useEffect(() => {
     const seen = sessionStorage.getItem("cracks_hl_seen");
-    if (!seen) {
-      setShowSplash(true);
-    }
+    const needsSplash = !seen;
+    if (needsSplash) setShowSplash(true);
 
     const targetPlayer = getDailyPlayer(dateStr) as Player;
     const saved = loadDayState(dateStr);
@@ -101,7 +102,9 @@ export default function Game() {
       setWon(saved.won);
       setResultRecorded(true);
 
-      if (saved.finished) {
+      // FIX: solo abrir el dialog automáticamente si NO hay splash.
+      // Si hay splash, el dialog se abre cuando el usuario hace click en "¡A jugar!".
+      if (saved.finished && !needsSplash) {
         setShowResult(true);
       }
     }
@@ -142,12 +145,27 @@ export default function Game() {
     saveDayState(state);
   }
 
+  // FIX: reset para poder jugar de nuevo
+  const handleReset = useCallback(() => {
+    clearDayState();
+    setGuesses([]);
+    setResults([]);
+    setFinished(false);
+    setWon(false);
+    setShowResult(false);
+    setResultRecorded(false);
+  }, []);
+
   if (showSplash) {
     return (
       <SplashScreen
         onEnter={() => {
           sessionStorage.setItem("cracks_hl_seen", "1");
           setShowSplash(false);
+          // Ahora sí abrimos el dialog si la partida estaba terminada
+          if (finished) {
+            setShowResult(true);
+          }
         }}
       />
     );
@@ -181,6 +199,16 @@ export default function Game() {
             ⚽ Cracks HL
           </h1>
           <div className="flex gap-2">
+            {finished && (
+              <Button
+                variant="ghost"
+                size="icon"
+                title="Jugar de nuevo"
+                onClick={handleReset}
+              >
+                <RotateCcw className="w-5 h-5" />
+              </Button>
+            )}
             <Link href="/stats">
               <Button variant="ghost" size="icon" title="Estadísticas">
                 <BarChart2 className="w-5 h-5" />
@@ -277,12 +305,20 @@ export default function Game() {
 
         {/* Finished but dialog closed */}
         {finished && !showResult && (
-          <div className="flex justify-center mt-2">
+          <div className="flex justify-center gap-3 mt-2">
             <Button
               onClick={() => setShowResult(true)}
               className="bg-green-600 hover:bg-green-500 text-white"
             >
               Ver resultado
+            </Button>
+            <Button
+              variant="outline"
+              onClick={handleReset}
+              className="border-zinc-600 text-zinc-300 hover:text-white gap-2"
+            >
+              <RotateCcw className="w-4 h-4" />
+              Jugar de nuevo
             </Button>
           </div>
         )}
@@ -329,6 +365,14 @@ export default function Game() {
                 results={results}
                 won={won}
               />
+              <Button
+                variant="outline"
+                className="w-full border-zinc-600 text-zinc-300 hover:text-white gap-2"
+                onClick={handleReset}
+              >
+                <RotateCcw className="w-4 h-4" />
+                Jugar de nuevo
+              </Button>
               <Link href="/stats" className="w-full">
                 <Button
                   variant="outline"

@@ -24,7 +24,7 @@ function defaultStats(): Stats {
     wins: 0,
     currentStreak: 0,
     maxStreak: 0,
-    distribution: { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0 },
+    distribution: { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, X: 0 },
     lastPlayed: null,
   };
 }
@@ -85,6 +85,7 @@ export function recordResult(
       stats.maxStreak = stats.currentStreak;
     }
   } else {
+    stats.distribution["X"] = (stats.distribution["X"] ?? 0) + 1;
     stats.currentStreak = 0;
   }
   stats.lastPlayed = date;
@@ -103,6 +104,18 @@ function getPreviousDate(dateStr: string): string {
 export function clearDayState(): void {
   if (typeof window === "undefined") return;
   localStorage.removeItem(KEY_DAY);
+}
+
+const KEY_NAME = "pampero_player_name";
+
+export function loadPlayerName(): string | null {
+  if (typeof window === "undefined") return null;
+  return localStorage.getItem(KEY_NAME);
+}
+
+export function savePlayerName(name: string): void {
+  if (typeof window === "undefined") return;
+  localStorage.setItem(KEY_NAME, name.trim());
 }
 
 export function winRate(stats: Stats): number {

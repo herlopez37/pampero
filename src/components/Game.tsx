@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { BarChart2, Info, Trophy, RotateCcw, Volume2, VolumeX } from "lucide-react";
@@ -77,6 +77,7 @@ export default function Game() {
   const [hydrated, setHydrated] = useState(false);
   const [showSplash, setShowSplash] = useState(false);
   const [audioMuted, setAudioMuted] = useState(() => isMuted());
+  const lastGuessRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const seen = sessionStorage.getItem("cracks_hl_seen");
@@ -113,6 +114,14 @@ export default function Game() {
 
     setHydrated(true);
   }, [dateStr]);
+
+  useEffect(() => {
+    if (guesses.length > 0) {
+      setTimeout(() => {
+        lastGuessRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, guesses.length * 150 + 100);
+    }
+  }, [guesses.length]);
 
   function handleGuess(player: Player) {
     if (finished) return;
@@ -267,6 +276,7 @@ export default function Game() {
             {guesses.map((player, i) => (
               <motion.div
                 key={`${player.name}-${i}`}
+                ref={i === guesses.length - 1 ? lastGuessRef : null}
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
@@ -355,7 +365,7 @@ export default function Game() {
               ) : (
                 <span className="flex flex-col items-center gap-2">
                   <span className="text-2xl">😔</span>
-                  Mañana te toma revancha
+                  ¡La próxima la rompés!
                 </span>
               )}
             </DialogTitle>

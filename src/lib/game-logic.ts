@@ -2,6 +2,7 @@ export type CompareStatus = "match" | "close" | "miss";
 
 export interface CompareResult {
   debutDecade: CompareStatus;
+  debutDecadeDir: "up" | "down" | null; // null = match or not adjacent
   position: CompareStatus;
   nationality: CompareStatus;
   mainArgClub: CompareStatus;
@@ -72,13 +73,18 @@ export function compareNationality(
 }
 
 export function compare(guess: Player, target: Player): CompareResult {
+  const decadeStatus = compareDecade(guess.debutDecade, target.debutDecade);
+  const gi = DECADE_ORDER.indexOf(guess.debutDecade);
+  const ti = DECADE_ORDER.indexOf(target.debutDecade);
+  const decadeDir =
+    decadeStatus === "close" ? (gi < ti ? "up" : "down") : null;
+
   return {
-    debutDecade: compareDecade(guess.debutDecade, target.debutDecade),
-    position:
-      guess.position === target.position ? "match" : "miss",
+    debutDecade: decadeStatus,
+    debutDecadeDir: decadeDir,
+    position: guess.position === target.position ? "match" : "miss",
     nationality: compareNationality(guess.nationality, target.nationality),
-    mainArgClub:
-      guess.mainArgClub === target.mainArgClub ? "match" : "miss",
+    mainArgClub: guess.mainArgClub === target.mainArgClub ? "match" : "miss",
     intTitles: compareTitles(guess.intTitles, target.intTitles),
     playedForNationalTeam:
       guess.playedForNationalTeam === target.playedForNationalTeam
@@ -87,6 +93,15 @@ export function compare(guess: Player, target: Player): CompareResult {
   };
 }
 
+const STATUS_KEYS: (keyof CompareResult)[] = [
+  "debutDecade",
+  "position",
+  "nationality",
+  "mainArgClub",
+  "intTitles",
+  "playedForNationalTeam",
+];
+
 export function isWin(result: CompareResult): boolean {
-  return Object.values(result).every((v) => v === "match");
+  return STATUS_KEYS.every((k) => result[k] === "match");
 }

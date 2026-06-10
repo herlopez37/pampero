@@ -38,10 +38,21 @@ export default function ShareButton({
   results,
   won,
 }: ShareButtonProps) {
-  function handleShare() {
+  async function handleShare() {
     const scoreStr = won ? `${guessCount}/${maxGuesses}` : `X/${maxGuesses}`;
     const rows = results.map(emojiRow).join("\n");
     const text = `Cracks HL #${dailyNumber} — ${scoreStr}\n${rows}\nhttps://pampero-jet.vercel.app`;
+
+    // En mobile, abrir la hoja de compartir nativa (WhatsApp directo)
+    if (navigator.share) {
+      try {
+        await navigator.share({ text });
+        return;
+      } catch (err) {
+        // Usuario canceló el share → no hacer nada; otro error → fallback a copiar
+        if ((err as DOMException)?.name === "AbortError") return;
+      }
+    }
 
     navigator.clipboard
       .writeText(text)
